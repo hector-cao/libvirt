@@ -208,6 +208,12 @@
 
   # support for passt network back-end
   /usr/bin/passt Cx -> passt,
+  # allow VMs to access passt socket files
+  # ideal permission grant would be on per-VM basic, however
+  # virt-aa-helper does not have access to the net alias
+  # and in a worse case scenario, it is even not invoked
+  # on hotplug.
+  /run/libvirt/qemu/passt/*.socket rw,
 
   profile passt flags=(attach_disconnected) {
     /usr/bin/passt rm,
