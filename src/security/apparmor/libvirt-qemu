@@ -208,6 +208,7 @@
 
   # support for passt network back-end
   /usr/bin/passt Cx -> passt,
+  /run/libvirt/qemu/passt/*.socket rw,
 
   profile passt flags=(attach_disconnected) {
     /usr/bin/passt rm,
